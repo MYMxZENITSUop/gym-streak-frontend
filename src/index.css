@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 40 10% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 40 10% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 10% 92%;
+
+    --primary: 36 100% 50%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 40 10% 92%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 36 90% 45%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 10% 92%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 36 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 10% 92%;
+    --sidebar-primary: 36 100% 50%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 40 10% 92%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 36 100% 50%;
+
+    /* Custom tokens */
+    --gym-bronze: 30 60% 45%;
+    --gym-silver: 220 10% 70%;
+    --gym-gold: 43 96% 56%;
+    --gym-platinum: 200 20% 75%;
+    --gym-diamond: 195 80% 65%;
+    --gym-gradient-fire: linear-gradient(135deg, hsl(36, 100%, 50%), hsl(15, 100%, 50%));
+    --gym-gradient-dark: linear-gradient(180deg, hsl(220, 20%, 7%), hsl(220, 18%, 12%));
+    --gym-glow: 0 0 30px hsl(36 100% 50% / 0.3);
+  }
+
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 40 10% 92%;
+    --card: 220 18% 10%;
+    --card-foreground: 40 10% 92%;
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 10% 92%;
+    --primary: 36 100% 50%;
+    --primary-foreground: 220 20% 7%;
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 40 10% 92%;
+    --muted: 220 15% 14%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 36 90% 45%;
+    --accent-foreground: 220 20% 7%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 10% 92%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 36 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .gym-gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(36 100% 50%), hsl(15 100% 55%));
+  }
+
+  .gym-glow {
+    box-shadow: 0 0 30px hsl(36 100% 50% / 0.2), 0 0 60px hsl(36 100% 50% / 0.1);
+  }
+
+  .gym-card-glow {
+    box-shadow: 0 4px 20px hsl(220 20% 0% / 0.5), 0 0 40px hsl(36 100% 50% / 0.05);
+  }
+
+  .gym-glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+}
